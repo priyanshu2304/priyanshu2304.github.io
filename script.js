@@ -77,10 +77,25 @@ function followTap() {
 document.querySelector('#follow').addEventListener('click', followTap);
 if (!calm.matches) timers = [setTimeout(followTap, 1900)];
 
+// Write the introduction from the two fields. Empty fields are left out, so
+// nothing unfinished can be copied.
+const nameField = document.querySelector('#their-name');
+const needField = document.querySelector('#their-need');
+function writeMessage() {
+  const name = nameField.value.trim();
+  const need = needField.value.trim().replace(/[.!?,\s]+$/, '');
+  message.textContent = `Hi${name ? ` ${name}` : ''}, meet Priyanshu, a software engineer who builds websites, apps and the systems behind them. `
+    + (need ? `You mentioned ${need}, so I thought you two should talk.` : 'I thought you two should talk.')
+    + ' WhatsApp: +91 81016 94458';
+}
+
 // Copy the introduction message
 const copyLabel = document.querySelector('#copy span');
 const message = document.querySelector('#message');
 let copyTimer;
+nameField.addEventListener('input', writeMessage);
+needField.addEventListener('input', writeMessage);
+writeMessage();
 function selectAndCopy() {
   const range = document.createRange();
   range.selectNodeContents(message);
